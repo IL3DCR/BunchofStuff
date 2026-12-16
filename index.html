@@ -26,6 +26,14 @@ header,main,section,footer{position:relative;z-index:1}
 .ticker{background:var(--acc);overflow:hidden;white-space:nowrap;font:700 13px "JetBrains Mono";padding:9px 0}
 .ticker div{display:inline-block;animation:tick 40s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
+ .news{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.news h2{font-size:clamp(26px,4vw,40px);text-align:center;margin-bottom:24px}
+.news h2.sub{font-size:26px;text-align:left;margin:48px 0 0}
+.news .cols{margin-top:18px}.news .card h3{margin-top:0}
+.video{aspect-ratio:16/9;max-width:900px;margin:0 auto;transform:none}
+.video iframe{display:block;width:100%;height:100%;border:0}
+.yt{text-align:center;margin-top:12px;font-size:14px}
+a{color:inherit}a.btn{color:#fff}
 .hero{padding:70px 0 40px;text-align:center}
 .eyebrow{font:500 14px "JetBrains Mono";letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
 .hero .logo{display:block;width:min(640px,92%);height:auto;margin:6px auto}
@@ -77,6 +85,16 @@ footer a{margin:0 10px}
 <div class="ticker"><div id="tk"></div></div>
 
 <main>
+<section class="news" id="updates"><div class="wrap">
+  <h2 data-es="Novedades de la 1.2.0">What’s new in 1.2.0</h2>
+  <div class="video card"><iframe src="https://www.youtube-nocookie.com/embed/wfxhiaxnCNQ" title="Bunch of Stuff 1.2.0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <p class="yt"><a href="https://youtu.be/wfxhiaxnCNQ" target="_blank" rel="noopener" data-es="Ver en YouTube">Watch on YouTube</a></p>
+  <h2 class="sub" data-es="Funciones nuevas">New features</h2>
+  <div class="cols"><div class="card rv"><h3>Patch Fill 1.0</h3><ul class="ls"><li data-es="Convierte Ngons, regiones de caras seleccionadas y edge loops en topología basada en quads.">Convert Ngons, selected face regions, and edge loops into quad-based topology.</li><li data-es="Agrega y ajusta puntos de borde para controlar la distribución de la topología.">Add and adjust boundary points to control topology distribution.</li><li data-es="Crea múltiples islas y define divisiones internas.">Create multiple islands and define internal divisions.</li><li data-es="Ajusta la orientación y distribución de la cuadrícula.">Adjust grid orientation and distribution.</li><li data-es="Proyecta los puntos generados sobre otra superficie.">Project generated points onto another surface.</li><li data-es="Afina la topología resultante con controles de relajación y profundidad.">Fine-tune the resulting topology with relaxation and depth controls.</li></ul></div><div class="card rv"><h3>KNIFE+</h3><ul class="ls"><li data-es="Dibuja cortes rectos o a mano alzada directamente sobre tu malla.">Draw straight or freehand cuts directly on your mesh.</li><li data-es="Crea intersecciones, uniones en T, loops y cortes irregulares.">Create intersections, T-junctions, loops, and irregular cuts.</li><li data-es="Ajusta (snap) los puntos dibujados a vértices, aristas y líneas existentes.">Snap drawn points to existing vertices, edges, and lines.</li><li data-es="Mueve o elimina puntos y segmentos individuales.">Move or remove individual points and segments.</li><li data-es="Deshaz operaciones de dibujo.">Undo drawing operations.</li><li data-es="Combina KNIFE+ con Patch Fill para definir regiones y generar topología de quads.">Combine KNIFE+ with Patch Fill to define regions and generate quad topology.</li></ul></div><div class="card rv"><h3>New Brush: Spherize</h3><ul class="ls"><li data-es="Un nuevo pincel de modelado para dar forma esférica a la geometría.">A new modeling brush for shaping geometry into spherical forms.</li></ul></div></div>
+  <h2 class="sub" data-es="Mejoras">Improvements</h2>
+  <div class="cols"><div class="card rv"><h3>Draw Ngon</h3><ul class="ls"><li data-es="Soporte para Object Mode.">Added Object Mode support.</li><li data-es="Colores de dibujo personalizables.">Added customizable drawing colors.</li><li data-es="Mejores controles de tamaño de puntos y líneas.">Improved point and line size controls.</li><li data-es="Deshacer y rehacer puntos.">Added point undo and redo functionality.</li></ul></div><div class="card rv"><h3>Artline View</h3><ul class="ls"><li data-es="Mejor navegación de cámara con el teclado numérico.">Added improved camera navigation using the numpad.</li><li data-es="Cambio entre vista en perspectiva y ortográfica con la cámara bloqueada al viewport.">Added perspective and orthographic view switching while the camera is locked to the viewport.</li><li data-es="Permite usar una cámara aparte para calcular el Line Art, independiente de la cámara de render final.">Added support for using a separate camera for Line Art calculations, independent of the final render camera.</li><li data-es="Mejor ajuste de la resolución al viewport con Match Viewport Size.">Improved viewport resolution matching with Match Viewport Size.</li></ul></div><div class="card rv"><h3>Reference Viewer</h3><ul class="ls"><li data-es="Nuevo Reset Input para recuperar la interacción del panel cuando los controles dejan de responder.">Added Reset Input to restore panel interaction when controls stop responding.</li><li data-es="Mejor renderizado del wireframe, sobre todo al ver referencias de cerca.">Improved wireframe rendering, especially when viewing references at close distances.</li></ul></div><div class="card rv"><h3>Modeling Brushes</h3><ul class="ls"><li data-es="La simetría ahora incluye los ejes activos del modificador Mirror.">Extended symmetry support to include the active Mirror modifier axes.</li><li data-es="Mejor compatibilidad de la simetría de pinceles con Topology Mirror.">Improved brush symmetry compatibility with Topology Mirror.</li></ul></div></div>
+</div></section>
+
 <section class="hero wrap">
   <div class="eyebrow rv" data-es="Modela. Referencia. Crea.">Model. Reference. Create.</div>
   <h1 class="sr">Bunch of Stuff — Box Modeling Toolkit</h1>
@@ -204,7 +222,7 @@ footer a{margin:0 10px}
     <div class="card rv"><h3 style="margin-top:0">Requirements</h3>
       <ul class="ls"><li data-es="Blender 5.1.0 o superior.">Blender 5.1.0 or newer.</li><li data-es="Probado con Blender 5.1 y Blender 5.3.">Tested with Blender 5.1 and Blender 5.3.</li></ul></div>
     <div class="card rv"><h3 style="margin-top:0">Product Information</h3>
-      <ul class="ls"><li><b data-es="Producto:">Product:</b> Bunch of Stuff — Box Modeling Toolkit</li><li><b data-es="Versión:">Version:</b> 1.0.0</li><li><b data-es="Categoría:">Category:</b> Modeling / Workflow Tools</li><li><b data-es="Licencia:">License:</b> <span data-es="Compra única.">One-time purchase.</span></li></ul></div>
+      <ul class="ls"><li><b data-es="Producto:">Product:</b> Bunch of Stuff — Box Modeling Toolkit</li><li><b data-es="Versión:">Version:</b> 1.2.0</li><li><b data-es="Categoría:">Category:</b> Modeling / Workflow Tools</li><li><b data-es="Licencia:">License:</b> <span data-es="Compra única.">One-time purchase.</span></li></ul></div>
   </div>
 </div></section>
 
@@ -235,7 +253,7 @@ footer a{margin:0 10px}
 const $=(s,c=document)=>[...c.querySelectorAll(s)];
 // language
 const tx=$('[data-es]');tx.forEach(e=>e.dataset.en=e.innerHTML);
-const tk={en:'NOW LIVE ✦ 10% OFF · CODE ILUV3D ✦ SCULPT-LIKE BRUSHES IN EDIT MODE ✦ 3D MODEL SYNC · MULTI-REFERENCE ✦ ARTLINE — FULL VIEWPORT & EDIT MODE ✦ ',es:'YA DISPONIBLE ✦ 10% OFF · CÓDIGO ILUV3D ✦ PINCELES TIPO SCULPT EN EDIT MODE ✦ SINCRONIZA MODELOS 3D · MULTI-REFERENCIA ✦ ARTLINE — VIEWPORT COMPLETO Y EDIT MODE ✦ '};
+const tk={en:'NEW 1.2.0 ✦ PATCH FILL ✦ KNIFE+ ✦ SPHERIZE BRUSH ✦ NOW LIVE ✦ 10% OFF · CODE ILUV3D ✦ SCULPT-LIKE BRUSHES IN EDIT MODE ✦ 3D MODEL SYNC · MULTI-REFERENCE ✦ ARTLINE — FULL VIEWPORT & EDIT MODE ✦ ',es:'NUEVO 1.2.0 ✦ PATCH FILL ✦ KNIFE+ ✦ PINCEL SPHERIZE ✦ YA DISPONIBLE ✦ 10% OFF · CÓDIGO ILUV3D ✦ PINCELES TIPO SCULPT EN EDIT MODE ✦ SINCRONIZA MODELOS 3D · MULTI-REFERENCIA ✦ ARTLINE — VIEWPORT COMPLETO Y EDIT MODE ✦ '};
 function setLang(l){document.documentElement.lang=l;tx.forEach(e=>e.innerHTML=e.dataset[l]);
 $('#tk')[0].textContent=tk[l].repeat(8);$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
 try{localStorage.setItem('l',l)}catch(e){}}
@@ -246,12 +264,12 @@ setLang(sl);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
 // screens: settle into place as they scroll into view
-const S=$('.scr'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// uses IntersectionObserver so it also works inside a tall iframe (e.g. Superhive)
-if(!rm){const so=new IntersectionObserver(es=>es.forEach(n=>{const e=n.target;
-let p=1-Math.pow(1-Math.min(1,n.intersectionRatio/.6),3);p=e._p=Math.max(e._p||0,p);
+const S=$('.scr'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tick=0;
+function sc(){tick=0;const h=innerHeight;S.forEach(e=>{const t=e.getBoundingClientRect().top;
+let p=Math.min(1,Math.max(0,(h-t)/(h*.7)));p=1-Math.pow(1-p,3);
 e.style.transform=`perspective(1300px) translateY(${(1-p)*56}px) rotateX(${(1-p)*14}deg) scale(${.9+.1*p})`;
-e.style.opacity=.1+.9*Math.min(1,p*1.4)}),{threshold:Array.from({length:41},(_,i)=>i/40)});S.forEach(e=>so.observe(e))}
+e.style.opacity=.1+.9*Math.min(1,p*1.4)})}
+if(!rm){const q=()=>tick||(tick=requestAnimationFrame(sc));addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',sc);sc()}
 // cursor glow, magnetic buttons, tilt
 addEventListener('pointermove',e=>{const s=document.body.style;s.setProperty('--mx',e.clientX+'px');s.setProperty('--my',e.clientY+'px');
 $('.btn').forEach(b=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
